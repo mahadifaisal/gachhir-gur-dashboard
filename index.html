@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>গাছির গুড় | অ্যাডমিন ড্যাশবোর্ড</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A2410'/%3E%3Crect x='10' y='20' width='44' height='24' rx='7' fill='%23E9A44A'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("adm-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4F1;--card:#fff;--ink:#241A12;--muted:#7A6E64;--line:#E8E2DA;--main:#B8661A;--main-d:#8F4C0E;--tint:#FBEBD6;
+--ok:#1F7A45;--ok-bg:#DFF3E7;--warn:#9A6200;--warn-bg:#FFF0CC;--bad:#B3261E;--bad-bg:#FBE0DD;--side:#fff;color-scheme:light;
+--f:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+:root[data-theme=dark]{--bg:#16110D;--card:#211A14;--ink:#F2E8DC;--muted:#AE9F90;--line:#352B22;--main:#E39A45;--main-d:#F0B56E;--tint:#3A2A18;
+--ok:#7DD8A0;--ok-bg:#16301F;--warn:#F2C35E;--warn-bg:#3A2E10;--bad:#FF9C92;--bad-bg:#3E1B18;--side:#1C1511;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:700;font-size:20px}
+.logo i{width:38px;height:38px;border-radius:50%;background:#4A2410;display:grid;place-items:center;font-style:normal;font-size:18px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left;color:var(--muted);font-weight:500}
+.nav:hover{background:var(--bg)}
+.nav.on{background:var(--tint);color:var(--main-d);font-weight:600}
+.nav span:first-child{width:22px;text-align:center}
+.nav em{margin-left:auto;font-style:normal;background:var(--main);color:#fff;font-size:12px;border-radius:99px;padding:0 8px}
+.side .foot{margin-top:auto;font-size:13px;color:var(--muted);padding:8px}
+.main{min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.burger{display:none}
+.ib{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;position:relative;font-size:18px}
+.search{flex:1;max-width:420px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.search::before{content:"🔍";position:absolute;left:13px;top:9px;font-size:15px}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--bad);border:2px solid var(--card)}
+.who{display:flex;align-items:center;gap:10px;margin-left:auto}
+.who b{display:block;line-height:1.2}.who small{color:var(--muted)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-weight:700}
+.page{padding:26px 28px 70px;max-width:1280px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{font-size:26px;line-height:1.25}
+.head p{color:var(--muted)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:99px;font-weight:600}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{background:#B8661A}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat small{color:var(--muted);display:block}
+.stat strong{display:block;font-size:30px;line-height:1.3;margin:4px 0}
+.stat .d{font-size:14px;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--bad)}.mu{color:var(--muted)}
+.stat.hero{background:var(--main);border-color:var(--main);color:#fff}
+.stat.hero small,.stat.hero .d{color:#FFE9CC}
+.stat.hero strong{font-size:38px}
+:root[data-theme=dark] .stat.hero{background:#8F4C0E;border-color:#8F4C0E}
+.stat.alert strong{color:var(--warn)}
+.row{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin-bottom:18px}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--f);font-size:12px}
+.chart .bar{fill:var(--tint);transition:fill .15s}
+.chart .bar:hover{fill:#E8B97C}
+.chart .bar.now{fill:var(--main)}
+.chart .val{fill:var(--ink);font-weight:600}
+.list{list-style:none;padding:0;display:grid;gap:14px}
+.list li{display:grid;gap:5px}
+.list .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.list .t span:last-child{color:var(--muted);white-space:nowrap}
+.meter{height:8px;border-radius:9px;background:var(--bg);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--main)}
+.meter i.red{background:var(--bad)}.meter i.amb{background:#E0A020}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.tablecard{padding:20px 0 6px}
+.th{padding:0 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:13px;padding:10px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border:0}
+.b{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.b.pending{background:var(--warn-bg);color:var(--warn)}
+.b.delivered{background:var(--ok-bg);color:var(--ok)}
+.b.cancelled{background:var(--bad-bg);color:var(--bad)}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.mini.ok{color:var(--ok);border-color:var(--ok)}.mini.bad{color:var(--bad);border-color:var(--bad)}.mini.add{color:var(--main-d);border-color:var(--main)}
+.mini:hover{background:var(--bg)}
+.link{background:none;border:0;color:var(--main-d);font-weight:600;cursor:pointer}
+.none{display:none;padding:24px 20px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 16px;cursor:pointer;font-size:14px;font-weight:500}
+.chip.on{background:var(--tint);border-color:var(--main);color:var(--main-d);font-weight:600}
+dialog{border:0;border-radius:18px;padding:24px;width:min(460px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+label input,label select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px}
+.err{color:var(--bad);font-size:14px;min-height:1.2em}
+.acts{display:flex;justify-content:flex-end;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#2B1A10;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.kv{display:grid;gap:10px;max-width:520px}
+.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.kv span:first-child{color:var(--muted)}
+.scrim{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.row,.split{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:30;transform:translateX(-100%);transition:transform .22s}
+ .menu-open .side{transform:none}
+ .menu-open .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:20}
+ .burger{display:block}
+ .top{padding:12px 16px}.page{padding:20px 16px 60px}
+ .who div{display:none}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr;gap:12px}.stat strong{font-size:24px}.stat.hero strong{font-size:28px}.stat.hero{grid-column:1/-1}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="মেনু">
+    <div class="logo"><i>🍯</i> গাছির গুড়</div>
+    <button class="nav on" data-v="dash"><span>📊</span> ড্যাশবোর্ড</button>
+    <button class="nav" data-v="orders"><span>🧾</span> অর্ডার <em id="pb">৯</em></button>
+    <button class="nav" data-v="products"><span>📦</span> প্রোডাক্ট</button>
+    <button class="nav" data-v="customers"><span>👥</span> কাস্টমার</button>
+    <button class="nav" data-v="settings"><span>⚙️</span> সেটিংস</button>
+    <div class="foot">ঢাকা, বাংলাদেশ<br>হটলাইন: ০১৬৭৩-৫৪০৪০০</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="ib burger" id="burger" aria-label="মেনু খুলুন">☰</button>
+      <div class="search"><input id="q" type="search" placeholder="অর্ডার, কাস্টমার বা প্রোডাক্ট খুঁজুন" aria-label="খুঁজুন"></div>
+      <button class="ib" id="theme" aria-label="ডার্ক বা লাইট মোড">🌙</button>
+      <button class="ib" id="bell" aria-label="নোটিফিকেশন">🔔<span class="dot"></span></button>
+      <div class="who"><div><b>রাখো মাহাদী ফয়সাল</b><small>মালিক</small></div><div class="av">রা</div></div>
+    </header>
+
+    <main class="page">
+      <!-- dashboard -->
+      <section id="v-dash">
+        <div class="head">
+          <div><h1>শুভ সকাল, রাখো ভাই</h1><p>শুক্রবার, ২৭ নভেম্বর ২০২৬</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="pill ok" id="pill"></div><button class="btn" data-act="new">＋ নতুন অর্ডার</button></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="row">
+          <div class="card chart">
+            <h2>সপ্তাহের বিক্রি</h2>
+            <p class="sub">শনিবার–শুক্রবার · মোট <b id="wk"></b></p>
+            <svg id="ch" viewBox="0 0 640 280" role="img" aria-label="সপ্তাহের বিক্রির বার চার্ট"></svg>
+          </div>
+          <div class="card">
+            <h2>স্টক শেষ হয়ে আসছে</h2>
+            <p class="sub">এক ক্লিকে ২০ পিস যোগ করুন</p>
+            <ul class="list" id="low"></ul>
+          </div>
+        </div>
+        <div class="split">
+          <div class="card"><h2>সবচেয়ে বেশি বিক্রি হচ্ছে</h2><p class="sub">এই সপ্তাহ, পিস অনুযায়ী</p><ul class="list" id="top"></ul></div>
+          <div class="card"><h2>আজকের সারাংশ</h2><p class="sub">এক নজরে</p><ul class="list" id="sumry"></ul></div>
+        </div>
+        <div class="card tablecard">
+          <div class="th"><div><h2>সাম্প্রতিক অর্ডার</h2><p class="sub" style="margin:0">সর্বশেষ ৮টি</p></div><button class="link" data-v="orders">সব অর্ডার দেখুন</button></div>
+          <div class="tw"><table><thead><tr><th>অর্ডার</th><th>কাস্টমার</th><th>প্রোডাক্ট</th><th>টাকা</th><th>সময়</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="r-dash"></tbody></table></div>
+          <div class="none" id="n-dash">কোনো অর্ডার পাওয়া যায়নি।</div>
+        </div>
+      </section>
+
+      <!-- orders -->
+      <section id="v-orders" hidden>
+        <div class="head"><div><h1>অর্ডার</h1><p>পেন্ডিং অর্ডারে ডেলিভারড বা বাতিল করুন</p></div><button class="btn" data-act="new">＋ নতুন অর্ডার</button></div>
+        <div class="card tablecard">
+          <div class="th"><div class="chips" id="chips"></div></div>
+          <div class="tw"><table><thead><tr><th>অর্ডার</th><th>কাস্টমার</th><th>প্রোডাক্ট</th><th>টাকা</th><th>সময়</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="r-ord"></tbody></table></div>
+          <div class="none" id="n-ord">কোনো অর্ডার পাওয়া যায়নি।</div>
+        </div>
+      </section>
+
+      <!-- products -->
+      <section id="v-products" hidden>
+        <div class="head"><div><h1>প্রোডাক্ট</h1><p>স্টক দেখুন ও নতুন মাল যোগ করুন</p></div></div>
+        <div class="card tablecard">
+          <div class="tw"><table><thead><tr><th>প্রোডাক্ট</th><th>দাম</th><th>স্টক</th><th>এই সপ্তাহে বিক্রি</th><th>অবস্থা</th><th>স্টক যোগ</th></tr></thead><tbody id="r-prod"></tbody></table></div>
+          <div class="none" id="n-prod">কোনো প্রোডাক্ট পাওয়া যায়নি।</div>
+        </div>
+      </section>
+
+      <!-- customers -->
+      <section id="v-customers" hidden>
+        <div class="head"><div><h1>কাস্টমার</h1><p id="cc"></p></div></div>
+        <div class="card tablecard">
+          <div class="tw"><table><thead><tr><th>নাম</th><th>ফোন</th><th>এলাকা</th><th>অর্ডার</th><th>মোট কেনা</th></tr></thead><tbody id="r-cust"></tbody></table></div>
+          <div class="none" id="n-cust">কোনো কাস্টমার পাওয়া যায়নি।</div>
+        </div>
+      </section>
+
+      <!-- settings -->
+      <section id="v-settings" hidden>
+        <div class="head"><div><h1>সেটিংস</h1></div></div>
+        <div class="card" style="margin-bottom:18px"><h2>দোকানের তথ্য</h2><p class="sub">ডেমো তথ্য</p>
+          <div class="kv"><div><span>নাম</span><b>গাছির গুড়</b></div><div><span>মালিক</span><b>রাখো মাহাদী ফয়সাল</b></div><div><span>ফোন</span><b>০১৬৭৩-৫৪০৪০০</b></div><div><span>ঠিকানা</span><b>ঢাকা, বাংলাদেশ</b></div><div><span>ডেলিভারি চার্জ</span><b>ঢাকায় ৳৬০, বাইরে ৳১২০ (৳১,০৫০+ ফ্রি)</b></div></div>
+        </div>
+        <div class="card"><h2>ডেমো ডেটা</h2><p class="sub">নতুন অর্ডার, স্ট্যাটাস ও স্টক বদল এই ব্রাউজারে সেভ থাকে। শুরুর অবস্থায় ফিরতে চাপুন।</p><button class="btn ghost" data-act="reset">ডেমো ডেটা রিসেট করুন</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form id="of" novalidate>
+    <h2>নতুন অর্ডার</h2>
+    <label>কাস্টমারের নাম<input id="o-name" autocomplete="off" placeholder="যেমন: রহিম উদ্দিন"></label>
+    <label>মোবাইল নম্বর<input id="o-ph" inputmode="numeric" placeholder="01XXXXXXXXX"></label>
+    <div class="two">
+      <label>এলাকা<select id="o-zone"><option value="d">ঢাকা (৳৬০)</option><option value="o">ঢাকার বাইরে (৳১২০)</option></select></label>
+      <label>পরিমাণ<input id="o-qty" type="number" min="1" value="1"></label>
+    </div>
+    <label>প্রোডাক্ট<select id="o-prod"></select></label>
+    <div class="sum" id="o-sum"></div>
+    <div class="err" id="o-err" role="alert"></div>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close">বন্ধ করুন</button><button class="btn" type="submit">অর্ডার যোগ করুন</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const money=n=>"৳"+bn(Math.round(n).toLocaleString("en-IN"));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="gg-adm-v1", FREE=1050;
+const label={pending:"পেন্ডিং",delivered:"ডেলিভারড",cancelled:"বাতিল"};
+const YEST={sales:40900,orders:32,cust:15};
+
+const seed=()=>({
+ products:[
+  {id:"j5",n:"ঝোলা গুড় ৫০০ গ্রাম",p:290,s:58,sold:64},
+  {id:"j1",n:"ঝোলা গুড় ১ কেজি",p:550,s:14,sold:142},
+  {id:"j2",n:"ঝোলা গুড় ২ কেজি",p:1050,s:17,sold:41},
+  {id:"p5",n:"পাটালি গুড় ৫০০ গ্রাম",p:330,s:34,sold:27},
+  {id:"p1",n:"পাটালি গুড় ১ কেজি",p:620,s:6,sold:78}],
+ orders:[
+  {id:"GG-2041",c:"তানভীর আহমেদ",p:"j1",q:1,amt:610,t:"আজ ১০:৪২",today:1,st:"pending"},
+  {id:"GG-2040",c:"নুসরাত জাহান",p:"j2",q:1,amt:1050,t:"আজ ১০:১৫",today:1,st:"pending"},
+  {id:"GG-2039",c:"রাকিবুল হাসান",p:"p1",q:1,amt:740,t:"আজ ০৯:৪০",today:1,st:"pending"},
+  {id:"GG-2038",c:"ফারজানা ইয়াসমিন",p:"j5",q:1,amt:350,t:"আজ ০৯:০৫",today:1,st:"cancelled"},
+  {id:"GG-2037",c:"মাহমুদুল করিম",p:"j1",q:2,amt:1160,t:"গতকাল ২১:৩০",st:"delivered"},
+  {id:"GG-2036",c:"তানজিনা আক্তার",p:"p5",q:1,amt:450,t:"গতকাল ২০:১২",st:"delivered"},
+  {id:"GG-2035",c:"ইমরান হোসেন",p:"j1",q:1,amt:610,t:"গতকাল ১৮:৪৮",st:"delivered"},
+  {id:"GG-2034",c:"শারমিন সুলতানা",p:"p1",q:2,amt:1300,t:"গতকাল ১৭:২০",st:"cancelled"},
+  {id:"GG-2033",c:"আরিফ চৌধুরী",p:"j2",q:1,amt:1050,t:"২ দিন আগে",st:"delivered"},
+  {id:"GG-2032",c:"সুমাইয়া আক্তার",p:"j5",q:2,amt:640,t:"২ দিন আগে",st:"delivered"},
+  {id:"GG-2031",c:"জাহিদ হাসান",p:"p1",q:1,amt:740,t:"২ দিন আগে",st:"delivered"},
+  {id:"GG-2030",c:"লাবনী খাতুন",p:"j1",q:1,amt:610,t:"২ দিন আগে",st:"delivered"}],
+ customers:[
+  {n:"তানভীর আহমেদ",ph:"01711-223344",z:"ঢাকা",o:3,sp:1830},
+  {n:"নুসরাত জাহান",ph:"01823-556677",z:"ঢাকা",o:5,sp:4250},
+  {n:"রাকিবুল হাসান",ph:"01912-334455",z:"খুলনা",o:2,sp:1480},
+  {n:"ফারজানা ইয়াসমিন",ph:"01611-778899",z:"ঢাকা",o:1,sp:0},
+  {n:"মাহমুদুল করিম",ph:"01755-102030",z:"ঢাকা",o:4,sp:3940},
+  {n:"তানজিনা আক্তার",ph:"01844-990011",z:"চট্টগ্রাম",o:2,sp:900},
+  {n:"ইমরান হোসেন",ph:"01933-445566",z:"ঢাকা",o:6,sp:3660},
+  {n:"শারমিন সুলতানা",ph:"01722-889900",z:"ঢাকা",o:2,sp:1160},
+  {n:"আরিফ চৌধুরী",ph:"01788-667788",z:"সিলেট",o:2,sp:2100},
+  {n:"সুমাইয়া আক্তার",ph:"01677-123987",z:"ঢাকা",o:3,sp:1720},
+  {n:"জাহিদ হাসান",ph:"01811-654321",z:"রাজশাহী",o:1,sp:740},
+  {n:"লাবনী খাতুন",ph:"01577-246810",z:"ঢাকা",o:2,sp:1160}],
+ next:2042, deliv:0, newC:0
+});
+let S=null; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.orders)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=id=>S.products.find(p=>p.id===id);
+let view="dash",filter="all";
+
+/* numbers */
+function stats(){
+  const today=S.orders.filter(o=>o.today);
+  const sales=45850+today.filter(o=>o.st!=="cancelled").reduce((a,o)=>a+o.amt,0);
+  const orders=33+today.length;
+  return {sales,orders,
+    pending:6+S.orders.filter(o=>o.st==="pending").length,
+    cust:12+S.newC,
+    cancelled:1+today.filter(o=>o.st==="cancelled").length,
+    avg:sales/orders, pct:Math.round((sales/YEST.sales-1)*100)};
+}
+const delta=(v,y,unit)=>v>=y?`<span class="d up">▲ ${bn(v-y)}${unit} বেশি</span>`:`<span class="d dn">▼ ${bn(y-v)}${unit} কম</span>`;
+
+function renderStats(){
+  const s=stats();
+  $("stats").innerHTML=
+   `<div class="card stat hero"><small>আজকের বিক্রি</small><strong>${money(s.sales)}</strong><span class="d">${s.pct>=0?"▲":"▼"} ${bn(Math.abs(s.pct))}% গতকাল ${money(YEST.sales)}</span></div>`+
+   `<div class="card stat"><small>মোট অর্ডার</small><strong>${bn(s.orders)}</strong>${s.orders===YEST.orders?'<span class="d mu">গতকালের সমান</span>':delta(s.orders,YEST.orders,"টি")}</div>`+
+   `<div class="card stat"><small>নতুন কাস্টমার</small><strong>${bn(s.cust)}</strong>${s.cust===YEST.cust?'<span class="d mu">গতকালের সমান</span>':delta(s.cust,YEST.cust," জন")}</div>`+
+   `<div class="card stat alert"><small>পেন্ডিং অর্ডার</small><strong>${bn(s.pending)}</strong><span class="d mu">${s.pending?"কনফার্ম করা বাকি":"সব কনফার্ম ✅"}</span></div>`;
+  const pill=$("pill");
+  if(s.pct>=5){pill.className="pill ok";pill.textContent=`✅ আজ ব্যবসা ভালো চলছে: গতকালের চেয়ে ${bn(s.pct)}% বেশি বিক্রি`}
+  else if(s.pct>-5){pill.className="pill warn";pill.textContent="⚠️ আজ ব্যবসা গতকালের মতোই চলছে"}
+  else{pill.className="pill bad";pill.textContent=`⚠️ গতকালের চেয়ে ${bn(-s.pct)}% কম বিক্রি`}
+  $("pb").textContent=bn(s.pending);
+  $("sumry").innerHTML=
+   `<li><div class="t"><span>গড় অর্ডার মূল্য</span><span><b style="color:var(--ink)">${money(s.avg)}</b></span></div></li>`+
+   `<li><div class="t"><span>ডেলিভারি সম্পন্ন (আজ)</span><span><b style="color:var(--ink)">${bn(28+S.deliv)}টি</b></span></div></li>`+
+   `<li><div class="t"><span>বাতিল অর্ডার</span><span><b style="color:var(--bad)">${bn(s.cancelled)}টি</b></span></div></li>`+
+   `<li><div class="t"><span>ঢাকার বাইরের অর্ডার</span><span><b style="color:var(--ink)">৪১%</b></span></div></li>`;
+  return s;
+}
+
+function renderChart(sales){
+  const week=[["শনি",31200],["রবি",36800],["সোম",29500],["মঙ্গল",41300],["বুধ",38900],["বৃহ",40900],["শুক্র",sales]];
+  const W=640,H=280,L=52,B=34,T=22,max=Math.max(50000,Math.ceil(sales/10000)*10000),h=H-B-T,bw=(W-L-10)/week.length;
+  let s="";
+  for(let v=0;v<=max;v+=10000){const y=T+h-(v/max)*h;s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">৳${bn(v/1000)}K</text>`}
+  week.forEach((d,i)=>{const bh=d[1]/max*h,x=L+i*bw+bw*.17,w=bw*.66,y=T+h-bh,now=i===6;
+    s+=`<rect class="bar${now?" now":""}" x="${x}" y="${y}" width="${w}" height="${bh}" rx="7"><title>${d[0]}: ${money(d[1])}</title></rect><text x="${x+w/2}" y="${H-12}" text-anchor="middle"${now?' class="val"':""}>${d[0]}</text>`;
+    if(now)s+=`<text class="val" x="${x+w/2}" y="${y-7}" text-anchor="middle">${money(d[1])}</text>`});
+  $("ch").innerHTML=s;
+  $("wk").textContent=money(week.reduce((a,d)=>a+d[1],0));
+}
+
+function renderLists(){
+  const sorted=[...S.products].sort((a,b)=>b.sold-a.sold), mx=Math.max(1,sorted[0].sold);
+  $("top").innerHTML=sorted.map(p=>`<li><div class="t"><span>${p.n}</span><span>${bn(p.sold)} পিস</span></div><div class="meter"><i style="width:${p.sold/mx*100}%"></i></div></li>`).join("");
+  const low=S.products.filter(p=>p.s<40).sort((a,b)=>a.s-b.s);
+  $("low").innerHTML=low.length?low.map(p=>`<li><div class="t"><span>${p.n}</span><span>${bn(p.s)} পিস বাকি <button class="mini add" data-act="stock" data-id="${p.id}" data-n="20" aria-label="${p.n} ২০ পিস যোগ করুন">+২০</button></span></div><div class="meter"><i class="${p.s<10?"red":p.s<20?"amb":""}" style="width:${Math.min(100,p.s/40*100)}%"></i></div></li>`).join(""):'<li class="mu">সব প্রোডাক্টের স্টক ঠিক আছে ✅</li>';
+}
+
+const q=()=>$("q").value.trim().toLowerCase();
+function orderRows(list){
+  return list.map(o=>`<tr><td><b>#${o.id}</b></td><td>${esc(o.c)}</td><td>${P(o.p).n}${o.q>1?" × "+bn(o.q):""}</td><td><b>${money(o.amt)}</b></td><td class="mu">${o.t}</td><td><span class="b ${o.st}">${label[o.st]}</span></td><td>${o.st==="pending"?`<button class="mini ok" data-act="deliver" data-id="${o.id}">ডেলিভারড</button> <button class="mini bad" data-act="cancel" data-id="${o.id}">বাতিল</button>`:'<span class="mu">—</span>'}</td></tr>`).join("");
+}
+const match=o=>!q()||[o.id,o.c,P(o.p).n,label[o.st]].join(" ").toLowerCase().includes(q());
+function renderTables(){
+  const all=S.orders.filter(match);
+  const d=all.slice(0,8); $("r-dash").innerHTML=orderRows(d); $("n-dash").style.display=d.length?"none":"block";
+  const f=all.filter(o=>filter==="all"||o.st===filter); $("r-ord").innerHTML=orderRows(f); $("n-ord").style.display=f.length?"none":"block";
+  const cnt=k=>S.orders.filter(o=>k==="all"||o.st===k).length;
+  $("chips").innerHTML=[["all","সব"],["pending","পেন্ডিং"],["delivered","ডেলিভারড"],["cancelled","বাতিল"]].map(c=>`<button class="chip${filter===c[0]?" on":""}" data-act="filter" data-f="${c[0]}">${c[1]} (${bn(cnt(c[0]))})</button>`).join("");
+  const pr=S.products.filter(p=>!q()||p.n.toLowerCase().includes(q()));
+  $("r-prod").innerHTML=pr.map(p=>{const k=p.s<10?["cancelled","প্রায় শেষ"]:p.s<20?["pending","কম"]:["delivered","ঠিক আছে"];
+    return `<tr><td><b>${p.n}</b></td><td>${money(p.p)}</td><td><b>${bn(p.s)} পিস</b></td><td>${bn(p.sold)} পিস</td><td><span class="b ${k[0]}">${k[1]}</span></td><td><button class="mini add" data-act="stock" data-id="${p.id}" data-n="10">+১০</button> <button class="mini add" data-act="stock" data-id="${p.id}" data-n="20">+২০</button></td></tr>`}).join("");
+  $("n-prod").style.display=pr.length?"none":"block";
+  const cu=S.customers.filter(c=>!q()||(c.n+c.ph+c.z).toLowerCase().includes(q())).sort((a,b)=>b.sp-a.sp);
+  $("r-cust").innerHTML=cu.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td class="mu">${bn(c.ph)}</td><td>${c.z}</td><td>${bn(c.o)}টি</td><td><b>${money(c.sp)}</b></td></tr>`).join("");
+  $("n-cust").style.display=cu.length?"none":"block";
+  $("cc").textContent=`মোট ${bn(S.customers.length)} জন কাস্টমার`;
+}
+function render(){const s=renderStats();renderChart(s.sales);renderLists();renderTables()}
+
+/* actions */
+let tt;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+const cust=n=>S.customers.find(c=>c.n===n);
+function calc(pid,qty,zone){const sub=P(pid).p*qty,ship=sub>=FREE?0:zone==="d"?60:120;return{sub,ship,tot:sub+ship}}
+
+function setStatus(id,to){
+  const o=S.orders.find(x=>x.id===id); if(!o||o.st!=="pending")return;
+  o.st=to;
+  if(to==="delivered"){S.deliv++;toast(`#${o.id} ডেলিভারড হয়েছে ✅`)}
+  else{P(o.p).s+=o.q;P(o.p).sold=Math.max(0,P(o.p).sold-o.q);const c=cust(o.c);if(c)c.sp=Math.max(0,c.sp-o.amt);toast(`#${o.id} বাতিল হয়েছে, স্টক ফিরে এসেছে`)}
+  save();render();
+}
+function addStock(id,n){const p=P(id);p.s+=n;save();render();toast(`${p.n}: +${bn(n)} পিস, এখন ${bn(p.s)} পিস`)}
+
+/* new order dialog */
+const dlg=$("dlg");
+function osum(){const c=calc($("o-prod").value,Math.max(1,+$("o-qty").value||1),$("o-zone").value);$("o-sum").innerHTML=`প্রোডাক্ট ${money(c.sub)} + ডেলিভারি ${c.ship?money(c.ship):"ফ্রি"}<br>মোট: <b>${money(c.tot)}</b>`}
+function openOrder(){
+  $("o-prod").innerHTML=S.products.map(p=>`<option value="${p.id}"${p.s?"":" disabled"}>${p.n}, ${money(p.p)} (স্টক ${bn(p.s)})</option>`).join("");
+  $("o-name").value="";$("o-ph").value="";$("o-qty").value=1;$("o-err").textContent="";osum();
+  dlg.showModal?dlg.showModal():dlg.setAttribute("open","");
+}
+["o-prod","o-qty","o-zone"].forEach(i=>$(i).addEventListener("input",osum));
+$("of").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("o-name").value.trim(),ph=$("o-ph").value.trim(),qty=Math.floor(+$("o-qty").value),pid=$("o-prod").value,zone=$("o-zone").value,err=$("o-err");
+  if(!name){err.textContent="কাস্টমারের নাম লিখুন।";return}
+  if(!/^(\+?88)?01[3-9]\d{8}$/.test(ph.replace(/[\s-]/g,""))){err.textContent="সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।";return}
+  if(!(qty>=1)){err.textContent="পরিমাণ কমপক্ষে ১ হতে হবে।";return}
+  if(qty>P(pid).s){err.textContent=`স্টকে মাত্র ${bn(P(pid).s)} পিস আছে।`;return}
+  const c=calc(pid,qty,zone),now=new Date(),t="আজ "+bn(String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"));
+  const id="GG-"+S.next++;
+  S.orders.unshift({id,c:name,p:pid,q:qty,amt:c.tot,t,today:1,st:"pending"});
+  P(pid).s-=qty;P(pid).sold+=qty;
+  let cu=cust(name);
+  if(cu){cu.o++;cu.sp+=c.tot}else{S.customers.push({n:name,ph,z:zone==="d"?"ঢাকা":"ঢাকার বাইরে",o:1,sp:c.tot});S.newC++}
+  save();dlg.close();render();toast(`নতুন অর্ডার #${id} যোগ হয়েছে, মোট ${money(c.tot)}`);
+});
+
+/* events */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(b){const a=b.dataset.act;
+    if(a==="deliver")setStatus(b.dataset.id,"delivered");
+    else if(a==="cancel")setStatus(b.dataset.id,"cancelled");
+    else if(a==="stock")addStock(b.dataset.id,+b.dataset.n);
+    else if(a==="new")openOrder();
+    else if(a==="close")dlg.close();
+    else if(a==="filter"){filter=b.dataset.f;renderTables()}
+    else if(a==="reset"&&confirm("সব ডেমো ডেটা শুরুর অবস্থায় ফিরে যাবে। ঠিক আছে?")){S=seed();save();filter="all";render();toast("ডেমো ডেটা রিসেট হয়েছে")}
+    return}
+  const v=e.target.closest("[data-v]"); if(v)go(v.dataset.v);
+});
+function go(v){
+  view=v;
+  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.v===v));
+  ["dash","orders","products","customers","settings"].forEach(k=>$("v-"+k).hidden=k!==v);
+  $("app").classList.remove("menu-open");scrollTo(0,0);
+}
+$("q").addEventListener("input",renderTables);
+$("bell").onclick=()=>toast(`${bn(stats().pending)}টি অর্ডার কনফার্মের অপেক্ষায়`);
+$("burger").onclick=()=>$("app").classList.add("menu-open");
+$("scrim").onclick=()=>$("app").classList.remove("menu-open");
+const root=document.documentElement,tb=$("theme");
+const paint=()=>tb.textContent=root.dataset.theme==="dark"?"☀️":"🌙";
+tb.onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("adm-theme",root.dataset.theme)}catch(e){}paint()};
+paint();render();
+</script>
+</body>
+</html>
